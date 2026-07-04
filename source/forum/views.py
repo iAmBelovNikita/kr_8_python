@@ -1,7 +1,13 @@
-from django.contrib.auth.mixins import LoginRequiredMixin
-from django.views.generic import ListView, DetailView, CreateView
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.urls import reverse_lazy
+from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 
 from .models import Topic
+
+
+class AuthorRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
+    def test_func(self):
+        return self.get_object().author == self.request.user
 
 
 class IndexView(ListView):
@@ -25,3 +31,16 @@ class TopicCreateView(LoginRequiredMixin, CreateView):
     def form_valid(self, form):
         form.instance.author = self.request.user
         return super().form_valid(form)
+
+
+class TopicUpdateView(AuthorRequiredMixin, UpdateView):
+    model = Topic
+    template_name = 'forum/topic_form.html'
+    fields = ['title', 'content']
+
+
+class TopicDeleteView(AuthorRequiredMixin, DeleteView):
+    model = Topic
+    template_name = 'forum/topic_confirm_delete.html'
+    context_object_name = 'topic'
+    success_url = reverse_lazy('index')

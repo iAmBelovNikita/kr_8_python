@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete theme{% endblock %}
+
+{% block content %}
+    <h1>Delete theme «{{ topic.title }}»?</h1>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Delete</button>
+        <a href="{{ topic.get_absolute_url }}">Back</a>
+    </form>
+{% endblock %}

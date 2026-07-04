@@ -12,5 +12,12 @@
     </p>
     <div>{{ topic.content|linebreaks }}</div>
 
+    {% if request.user == topic.author %}
+        <p>
+            <a href="{% url 'topic_update' topic.pk %}">Edit</a>
+            <a href="{% url 'topic_delete' topic.pk %}">Delete</a>
+        </p>
+    {% endif %}
+
     <p><a href="{% url 'index' %}"> <-- back to main</a></p>
 {% endblock %}
