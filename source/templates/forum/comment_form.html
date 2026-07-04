@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit answer{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h1 class="h3 mb-3">Edit answer</h1>
+            <form method="post">
+                {% csrf_token %}
+                {% include 'partials/form_fields.html' %}
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a href="{{ object.get_absolute_url }}" class="btn btn-outline-secondary">Back</a>
+            </form>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete answer{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="alert alert-warning">
+                Delete this answer?
+                <div class="mt-2 fst-italic">{{ comment.content|truncatewords:30 }}</div>
+            </div>
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Delete</button>
+                <a href="{{ comment.get_absolute_url }}" class="btn btn-outline-secondary">Back</a>
+            </form>
+        </div>
+    </div>
+{% endblock %}

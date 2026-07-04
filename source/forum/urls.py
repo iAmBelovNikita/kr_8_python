@@ -6,6 +6,9 @@ from .views import (
     TopicCreateView,
     TopicUpdateView,
     TopicDeleteView,
+    CommentCreateView,
+    CommentUpdateView,
+    CommentDeleteView,
 )
 
 urlpatterns = [
@@ -14,4 +17,7 @@ urlpatterns = [
     path('topics/<int:pk>/', TopicDetailView.as_view(), name='topic_detail'),
     path('topics/<int:pk>/edit/', TopicUpdateView.as_view(), name='topic_update'),
     path('topics/<int:pk>/delete/', TopicDeleteView.as_view(), name='topic_delete'),
+    path('topics/<int:pk>/comment/', CommentCreateView.as_view(), name='comment_create'),
+    path('comments/<int:pk>/edit/', CommentUpdateView.as_view(), name='comment_update'),
+    path('comments/<int:pk>/delete/', CommentDeleteView.as_view(), name='comment_delete'),
 ]

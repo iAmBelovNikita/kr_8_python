@@ -26,7 +26,7 @@
                     <div class="col-5 fw-semibold text-body">{{ topic.title }}</div>
                     <div class="col-3 text-muted">{{ topic.created_at|date:"d.m.Y" }}</div>
                     <div class="col-2 text-muted">{{ topic.author.username }}</div>
-                    <div class="col-2 text-muted text-end">0</div>
+                    <div class="col-2 text-muted text-end">{{ topic.comments.count }}</div>
                 </div>
             </a>
         {% empty %}

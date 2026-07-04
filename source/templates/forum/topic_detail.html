@@ -23,5 +23,55 @@
         {% endif %}
     </article>
 
+    <section class="mt-4">
+        <h2 class="h5 mb-3">Answers ({{ topic.comments.count }})</h2>
+
+        <div class="list-group shadow-sm mb-4">
+            {% for comment in topic.comments.all %}
+                <div class="list-group-item">
+                    <div class="d-flex gap-3">
+                        {% if comment.author.profile.avatar %}
+                            <img src="{{ comment.author.profile.avatar.url }}" width="48" height="48" class="rounded-circle flex-shrink-0" alt="avatar">
+                        {% endif %}
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="text-muted small">
+                                    <span class="fw-semibold text-body">{{ comment.author.username }}</span>
+                                    - {{ comment.created_at|date:"d.m.Y H:i" }}
+                                </div>
+                                {% if request.user == comment.author %}
+                                    <div class="btn-group btn-group-sm">
+                                        <a href="{% url 'comment_update' comment.pk %}" class="btn btn-outline-primary">Edit</a>
+                                        <a href="{% url 'comment_delete' comment.pk %}" class="btn btn-outline-danger">Delete</a>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="mt-1">{{ comment.content|linebreaks }}</div>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="list-group-item text-muted">No answers yet</div>
+            {% endfor %}
+        </div>
+
+        {% if user.is_authenticated %}
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h3 class="h6 mb-3">Leave an answer</h3>
+                    <form method="post" action="{% url 'comment_create' topic.pk %}">
+                        {% csrf_token %}
+                        {% include 'partials/form_fields.html' %}
+                        <button type="submit" class="btn btn-primary">Send</button>
+                    </form>
+                </div>
+            </div>
+        {% else %}
+            <div class="alert alert-secondary">
+                <a href="{% url 'login' %}">Log in</a> to leave an answer.
+            </div>
+        {% endif %}
+    </section>
+
     <a href="{% url 'index' %}" class="btn btn-link px-0 mt-3"> <-- back to main</a>
 {% endblock %}
