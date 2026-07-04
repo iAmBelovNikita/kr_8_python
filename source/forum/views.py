@@ -1,10 +1,19 @@
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404
 from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 
 from .models import Topic, Comment
 from .forms import TopicForm, CommentForm
+
+TOPICS_PER_PAGE = 5
+COMMENTS_PER_PAGE = 5
+
+
+def paginate_comments(request, topic):
+    paginator = Paginator(topic.comments.all(), COMMENTS_PER_PAGE)
+    return paginator.get_page(request.GET.get('page'))
 
 
 class AuthorRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
@@ -16,7 +25,7 @@ class IndexView(ListView):
     model = Topic
     template_name = 'forum/index.html'
     context_object_name = 'topics'
-    paginate_by = 10
+    paginate_by = TOPICS_PER_PAGE
 
 
 class TopicDetailView(DetailView):
@@ -26,6 +35,10 @@ class TopicDetailView(DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+        page_obj = paginate_comments(self.request, self.object)
+        context['page_obj'] = page_obj
+        context['comments'] = page_obj
+        context['is_paginated'] = page_obj.has_other_pages()
         context.setdefault('form', CommentForm())
         return context
 
@@ -69,11 +82,16 @@ class CommentCreateView(LoginRequiredMixin, CreateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+        page_obj = paginate_comments(self.request, self.topic)
         context['topic'] = self.topic
+        context['page_obj'] = page_obj
+        context['comments'] = page_obj
+        context['is_paginated'] = page_obj.has_other_pages()
         return context
 
     def get_success_url(self):
-        return self.topic.get_absolute_url()
+        paginator = Paginator(self.topic.comments.all(), COMMENTS_PER_PAGE)
+        return f'{self.topic.get_absolute_url()}?page={paginator.num_pages}'
 
 
 class CommentUpdateView(AuthorRequiredMixin, UpdateView):

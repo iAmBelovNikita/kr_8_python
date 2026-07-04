@@ -26,8 +26,8 @@
     <section class="mt-4">
         <h2 class="h5 mb-3">Answers ({{ topic.comments.count }})</h2>
 
-        <div class="list-group shadow-sm mb-4">
-            {% for comment in topic.comments.all %}
+        <div class="list-group shadow-sm mb-2">
+            {% for comment in comments %}
                 <div class="list-group-item">
                     <div class="d-flex gap-3">
                         {% if comment.author.profile.avatar %}
@@ -37,6 +37,7 @@
                             <div class="d-flex justify-content-between align-items-start">
                                 <div class="text-muted small">
                                     <span class="fw-semibold text-body">{{ comment.author.username }}</span>
+                                    <span class="badge text-bg-light ms-1">{{ comment.author.comments.count }} messages</span>
                                     - {{ comment.created_at|date:"d.m.Y H:i" }}
                                 </div>
                                 {% if request.user == comment.author %}
@@ -55,8 +56,12 @@
             {% endfor %}
         </div>
 
+        {% if is_paginated %}
+            {% include 'partials/pagination.html' %}
+        {% endif %}
+
         {% if user.is_authenticated %}
-            <div class="card shadow-sm">
+            <div class="card shadow-sm mt-3">
                 <div class="card-body">
                     <h3 class="h6 mb-3">Leave an answer</h3>
                     <form method="post" action="{% url 'comment_create' topic.pk %}">
@@ -67,7 +72,7 @@
                 </div>
             </div>
         {% else %}
-            <div class="alert alert-secondary">
+            <div class="alert alert-secondary mt-3">
                 <a href="{% url 'login' %}">Log in</a> to leave an answer.
             </div>
         {% endif %}
