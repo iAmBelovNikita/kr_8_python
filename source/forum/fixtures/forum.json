@@ -1,112 +1,112 @@
 [
     {
-        "model": "auth.user",
-        "pk": 101,
-        "fields": {
-            "password": "pbkdf2_sha256$1200000$FDipXwhkxWFKcvjnQ8hchy$IJHXZmljoqj1R4K8MdlGMjJU2b/yl1ivtzsKcXPi10Y=",
-            "last_login": null,
-            "is_superuser": false,
-            "username": "Oleg",
-            "first_name": "",
-            "last_name": "",
-            "email": "",
-            "is_staff": false,
-            "is_active": true,
-            "date_joined": "2026-06-15T09:00:00Z",
-            "groups": [],
-            "user_permissions": []
-        }
-    },
-    {
-        "model": "auth.user",
-        "pk": 102,
-        "fields": {
-            "password": "pbkdf2_sha256$1200000$FDipXwhkxWFKcvjnQ8hchy$IJHXZmljoqj1R4K8MdlGMjJU2b/yl1ivtzsKcXPi10Y=",
-            "last_login": null,
-            "is_superuser": false,
-            "username": "Yuri",
-            "first_name": "",
-            "last_name": "",
-            "email": "",
-            "is_staff": false,
-            "is_active": true,
-            "date_joined": "2026-06-15T09:00:00Z",
-            "groups": [],
-            "user_permissions": []
-        }
-    },
-    {
-        "model": "auth.user",
-        "pk": 103,
-        "fields": {
-            "password": "pbkdf2_sha256$1200000$FDipXwhkxWFKcvjnQ8hchy$IJHXZmljoqj1R4K8MdlGMjJU2b/yl1ivtzsKcXPi10Y=",
-            "last_login": null,
-            "is_superuser": false,
-            "username": "Kambar",
-            "first_name": "",
-            "last_name": "",
-            "email": "",
-            "is_staff": false,
-            "is_active": true,
-            "date_joined": "2026-06-15T09:00:00Z",
-            "groups": [],
-            "user_permissions": []
-        }
-    },
-    {
-        "model": "auth.user",
-        "pk": 104,
-        "fields": {
-            "password": "pbkdf2_sha256$1200000$FDipXwhkxWFKcvjnQ8hchy$IJHXZmljoqj1R4K8MdlGMjJU2b/yl1ivtzsKcXPi10Y=",
-            "last_login": null,
-            "is_superuser": false,
-            "username": "Victor",
-            "first_name": "",
-            "last_name": "",
-            "email": "",
-            "is_staff": false,
-            "is_active": true,
-            "date_joined": "2026-06-15T09:00:00Z",
-            "groups": [],
-            "user_permissions": []
-        }
-    },
-    {
-        "model": "auth.user",
-        "pk": 105,
-        "fields": {
-            "password": "pbkdf2_sha256$1200000$FDipXwhkxWFKcvjnQ8hchy$IJHXZmljoqj1R4K8MdlGMjJU2b/yl1ivtzsKcXPi10Y=",
-            "last_login": null,
-            "is_superuser": false,
-            "username": "Anna",
-            "first_name": "",
-            "last_name": "",
-            "email": "",
-            "is_staff": false,
-            "is_active": true,
-            "date_joined": "2026-06-15T09:00:00Z",
-            "groups": [],
-            "user_permissions": []
-        }
-    },
-    {
-        "model": "auth.user",
-        "pk": 106,
-        "fields": {
-            "password": "pbkdf2_sha256$1200000$FDipXwhkxWFKcvjnQ8hchy$IJHXZmljoqj1R4K8MdlGMjJU2b/yl1ivtzsKcXPi10Y=",
-            "last_login": null,
-            "is_superuser": false,
-            "username": "Sergey",
-            "first_name": "",
-            "last_name": "",
-            "email": "",
-            "is_staff": false,
-            "is_active": true,
-            "date_joined": "2026-06-15T09:00:00Z",
-            "groups": [],
-            "user_permissions": []
-        }
-    },
+    "model": "auth.user",
+    "pk": 101,
+    "fields": {
+      "password": "pbkdf2_sha256$1200000$Y58qrfHCryIkvGXovtLTLg$FreQ6GgDXUkZyymPwBJakoCsHZ2yRjACQ6NRpIbU6ac=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "Oleg",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-06-15T09:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 102,
+    "fields": {
+      "password": "pbkdf2_sha256$1200000$bXdwm8Yd0nI8b1MKIIxQf6$WNWfglRrHIYbNPOA+6pXwS8WR6DuoAtYKqnd3D3+oj4=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "Yuri",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-06-15T09:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 103,
+    "fields": {
+      "password": "pbkdf2_sha256$1200000$iq5AhhqxIwiCxXidIQpz2y$h68AzW4Gu9wdutv1dGey5S3xAFBz54OTCz/S4oXvGKA=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "Kambar",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-06-15T09:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 104,
+    "fields": {
+      "password": "pbkdf2_sha256$1200000$N5A8PSlGAQKWwsRlLNavX9$HcS4it6RMUqKZdYyOVNoYLhNrs6nBvQaxMXHWAYAmGE=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "Victor",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-06-15T09:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 105,
+    "fields": {
+      "password": "pbkdf2_sha256$1200000$BZCnNaAIZco4c0S8e4FR7H$L8mqDHh3SOJISdmCcjV7Mrg3syYc5gPlXR34gvj/VY8=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "Anna",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-06-15T09:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 106,
+    "fields": {
+      "password": "pbkdf2_sha256$1200000$bB8XIQ7n27aTIUAJFGvQ4b$qNFELPob4f58Im5XgcJbz/5eWwzpNc9Z+cukch8DRfQ=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "Sergey",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-06-15T09:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
     {
         "model": "accounts.profile",
         "pk": 101,

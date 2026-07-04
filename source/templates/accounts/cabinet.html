@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ profile_user.username }}{% endblock %}
+
+{% block content %}
+    <div class="card shadow-sm mb-4">
+        <div class="card-body d-flex align-items-center gap-3">
+            {% if profile_user.profile.avatar %}
+                <img src="{{ profile_user.profile.avatar.url }}" width="96" height="96" class="rounded-circle" alt="avatar">
+            {% endif %}
+            <div>
+                <h1 class="h3 mb-1">{{ profile_user.username }}</h1>
+                <div class="text-muted small mb-2">Joined {{ profile_user.date_joined|date:"d.m.Y" }}</div>
+                <span class="badge text-bg-primary">{{ profile_user.topics.count }} topics</span>
+                <span class="badge text-bg-secondary">{{ profile_user.comments.count }} messages</span>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="h5 mb-3">Topics by {{ profile_user.username }}</h2>
+
+    {% include 'partials/topic_list.html' %}
+
+    {% if is_paginated %}
+        {% include 'partials/pagination.html' %}
+    {% endif %}
+
+    <a href="{% url 'index' %}" class="btn btn-link px-0 mt-3"> <-- back to main</a>
+{% endblock %}

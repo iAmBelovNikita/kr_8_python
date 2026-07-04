@@ -1,0 +1,23 @@
+<div class="list-group shadow-sm">
+    <div class="list-group-item bg-light fw-semibold text-muted small">
+        <div class="row">
+            <div class="col-5">Theme</div>
+            <div class="col-3">Date</div>
+            <div class="col-2">Author</div>
+            <div class="col-2 text-end">Answers</div>
+        </div>
+    </div>
+
+    {% for topic in topics %}
+        <a href="{{ topic.get_absolute_url }}" class="list-group-item list-group-item-action py-3">
+            <div class="row align-items-center">
+                <div class="col-5 fw-semibold text-body">{{ topic.title }}</div>
+                <div class="col-3 text-muted">{{ topic.created_at|date:"d.m.Y" }}</div>
+                <div class="col-2 text-muted">{{ topic.author.username }}</div>
+                <div class="col-2 text-muted text-end">{{ topic.comments.count }}</div>
+            </div>
+        </a>
+    {% empty %}
+        <div class="list-group-item text-muted">No themes yet</div>
+    {% endfor %}
+</div>

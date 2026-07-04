@@ -7,9 +7,14 @@
         <h1 class="h3">{{ topic.title }}</h1>
         <div class="d-flex align-items-center gap-2 text-muted mb-3">
             {% if topic.author.profile.avatar %}
-                <img src="{{ topic.author.profile.avatar.url }}" width="48" height="48" class="rounded-circle" alt="avatar">
+                <a href="{% url 'user_detail' topic.author.pk %}">
+                    <img src="{{ topic.author.profile.avatar.url }}" width="48" height="48" class="rounded-circle" alt="avatar">
+                </a>
             {% endif %}
-            <span>{{ topic.author.username }} - {{ topic.created_at|date:"d.m.Y H:i" }}</span>
+            <span>
+                <a href="{% url 'user_detail' topic.author.pk %}" class="text-decoration-none">{{ topic.author.username }}</a>
+                - {{ topic.created_at|date:"d.m.Y H:i" }}
+            </span>
         </div>
         <div class="card shadow-sm">
             <div class="card-body">{{ topic.content|linebreaks }}</div>
@@ -31,12 +36,14 @@
                 <div class="list-group-item">
                     <div class="d-flex gap-3">
                         {% if comment.author.profile.avatar %}
-                            <img src="{{ comment.author.profile.avatar.url }}" width="48" height="48" class="rounded-circle flex-shrink-0" alt="avatar">
+                            <a href="{% url 'user_detail' comment.author.pk %}" class="flex-shrink-0">
+                                <img src="{{ comment.author.profile.avatar.url }}" width="48" height="48" class="rounded-circle" alt="avatar">
+                            </a>
                         {% endif %}
                         <div class="flex-grow-1">
                             <div class="d-flex justify-content-between align-items-start">
                                 <div class="text-muted small">
-                                    <span class="fw-semibold text-body">{{ comment.author.username }}</span>
+                                    <a href="{% url 'user_detail' comment.author.pk %}" class="fw-semibold text-body text-decoration-none">{{ comment.author.username }}</a>
                                     <span class="badge text-bg-light ms-1">{{ comment.author.comments.count }} messages</span>
                                     - {{ comment.created_at|date:"d.m.Y H:i" }}
                                 </div>

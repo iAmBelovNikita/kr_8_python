@@ -17,7 +17,7 @@
             </div>
             <div class="navbar-nav align-items-lg-center">
                 {% if user.is_authenticated %}
-                    <span class="navbar-text me-3">Hello {{ user.username }}!</span>
+                    <a class="nav-link navbar-text me-3" href="{% url 'user_detail' user.pk %}">Hello {{ user.username }}!</a>
                     <form action="{% url 'logout' %}" method="post" class="d-inline">
                         {% csrf_token %}
                         <button type="submit" class="btn btn-outline-light btn-sm">Log out</button>
