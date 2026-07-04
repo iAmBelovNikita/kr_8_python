@@ -16,9 +16,12 @@ def paginate_comments(request, topic):
     return paginator.get_page(request.GET.get('page'))
 
 
-class AuthorRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
+class AuthorOrModeratorMixin(LoginRequiredMixin, UserPassesTestMixin):
+    moderator_perm = None
+
     def test_func(self):
-        return self.get_object().author == self.request.user
+        user = self.request.user
+        return self.get_object().author == user or user.has_perm(self.moderator_perm)
 
 
 class IndexView(ListView):
@@ -53,17 +56,19 @@ class TopicCreateView(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
 
 
-class TopicUpdateView(AuthorRequiredMixin, UpdateView):
+class TopicUpdateView(AuthorOrModeratorMixin, UpdateView):
     model = Topic
     form_class = TopicForm
     template_name = 'forum/topic_form.html'
+    moderator_perm = 'forum.change_topic'
 
 
-class TopicDeleteView(AuthorRequiredMixin, DeleteView):
+class TopicDeleteView(AuthorOrModeratorMixin, DeleteView):
     model = Topic
     template_name = 'forum/topic_confirm_delete.html'
     context_object_name = 'topic'
     success_url = reverse_lazy('index')
+    moderator_perm = 'forum.delete_topic'
 
 
 class CommentCreateView(LoginRequiredMixin, CreateView):
@@ -94,16 +99,18 @@ class CommentCreateView(LoginRequiredMixin, CreateView):
         return f'{self.topic.get_absolute_url()}?page={paginator.num_pages}'
 
 
-class CommentUpdateView(AuthorRequiredMixin, UpdateView):
+class CommentUpdateView(AuthorOrModeratorMixin, UpdateView):
     model = Comment
     form_class = CommentForm
     template_name = 'forum/comment_form.html'
+    moderator_perm = 'forum.change_comment'
 
 
-class CommentDeleteView(AuthorRequiredMixin, DeleteView):
+class CommentDeleteView(AuthorOrModeratorMixin, DeleteView):
     model = Comment
     template_name = 'forum/comment_confirm_delete.html'
     context_object_name = 'comment'
+    moderator_perm = 'forum.delete_comment'
 
     def get_success_url(self):
         return self.object.topic.get_absolute_url()

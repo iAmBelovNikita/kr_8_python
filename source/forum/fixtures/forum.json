@@ -1,5 +1,34 @@
 [
-    {
+  {
+    "model": "auth.group",
+    "pk": 1,
+    "fields": {
+      "name": "Moderator",
+      "permissions": [
+        [
+          "change_topic",
+          "forum",
+          "topic"
+        ],
+        [
+          "delete_topic",
+          "forum",
+          "topic"
+        ],
+        [
+          "change_comment",
+          "forum",
+          "comment"
+        ],
+        [
+          "delete_comment",
+          "forum",
+          "comment"
+        ]
+      ]
+    }
+  },
+  {
     "model": "auth.user",
     "pk": 101,
     "fields": {
@@ -107,492 +136,522 @@
       "user_permissions": []
     }
   },
-    {
-        "model": "accounts.profile",
-        "pk": 101,
-        "fields": {
-            "user": 101,
-            "avatar": "user_pics/1.png"
-        }
-    },
-    {
-        "model": "accounts.profile",
-        "pk": 102,
-        "fields": {
-            "user": 102,
-            "avatar": "user_pics/2.png"
-        }
-    },
-    {
-        "model": "accounts.profile",
-        "pk": 103,
-        "fields": {
-            "user": 103,
-            "avatar": "user_pics/3.jpg"
-        }
-    },
-    {
-        "model": "accounts.profile",
-        "pk": 104,
-        "fields": {
-            "user": 104,
-            "avatar": "user_pics/4.png"
-        }
-    },
-    {
-        "model": "accounts.profile",
-        "pk": 105,
-        "fields": {
-            "user": 105,
-            "avatar": "user_pics/5.png"
-        }
-    },
-    {
-        "model": "accounts.profile",
-        "pk": 106,
-        "fields": {
-            "user": 106,
-            "avatar": "user_pics/fish.png"
-        }
-    },
-    {
-        "model": "forum.topic",
-        "pk": 101,
-        "fields": {
-            "title": "Building a house by myself",
-            "content": "Started building a house on my own using Makita tools. Any advice on how to pour the foundation correctly? Also, which brand of cement would you recommend?",
-            "author": 101,
-            "created_at": "2026-06-20T10:00:00Z"
-        }
-    },
-    {
-        "model": "forum.topic",
-        "pk": 102,
-        "fields": {
-            "title": "Choosing a laptop for development",
-            "content": "Looking for a laptop for web development. Budget is flexible. What would you pick and why?",
-            "author": 102,
-            "created_at": "2026-06-21T10:00:00Z"
-        }
-    },
-    {
-        "model": "forum.topic",
-        "pk": 103,
-        "fields": {
-            "title": "Best keyboards for long coding sessions",
-            "content": "My wrists hurt after a full day of typing. Share your favorite mechanical keyboards and switches.",
-            "author": 103,
-            "created_at": "2026-06-22T10:00:00Z"
-        }
-    },
-    {
-        "model": "forum.topic",
-        "pk": 104,
-        "fields": {
-            "title": "How to learn Django in 2026",
-            "content": "I am new to backend development. What is the fastest way to get productive with Django?",
-            "author": 104,
-            "created_at": "2026-06-23T10:00:00Z"
-        }
-    },
-    {
-        "model": "forum.topic",
-        "pk": 105,
-        "fields": {
-            "title": "Home gym setup on a budget",
-            "content": "Want to build a small home gym. Which equipment is worth buying first?",
-            "author": 105,
-            "created_at": "2026-06-24T10:00:00Z"
-        }
-    },
-    {
-        "model": "forum.topic",
-        "pk": 106,
-        "fields": {
-            "title": "Favorite coffee brewing methods",
-            "content": "Aeropress, V60 or espresso machine? Tell me what works for you in the morning.",
-            "author": 106,
-            "created_at": "2026-06-25T10:00:00Z"
-        }
-    },
-    {
-        "model": "forum.topic",
-        "pk": 107,
-        "fields": {
-            "title": "Tips for growing indoor plants",
-            "content": "My plants keep dying near the window. What am I doing wrong with watering and light?",
-            "author": 101,
-            "created_at": "2026-06-26T10:00:00Z"
-        }
-    },
-    {
-        "model": "forum.topic",
-        "pk": 108,
-        "fields": {
-            "title": "Weekend trip ideas nearby",
-            "content": "Looking for a short trip for the weekend. Nature, mountains or a quiet town would be great.",
-            "author": 102,
-            "created_at": "2026-06-27T10:00:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1001,
-        "fields": {
-            "topic": 101,
-            "content": "Great question, I had the same problem last year.",
-            "author": 101,
-            "created_at": "2026-06-20T11:00:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1002,
-        "fields": {
-            "topic": 101,
-            "content": "I would go with the second option, it lasted me a long time.",
-            "author": 102,
-            "created_at": "2026-06-20T11:41:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1003,
-        "fields": {
-            "topic": 101,
-            "content": "Check the manual first, it usually covers this case.",
-            "author": 103,
-            "created_at": "2026-06-20T12:22:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1004,
-        "fields": {
-            "topic": 101,
-            "content": "Personally I regretted saving money here, buy quality once.",
-            "author": 104,
-            "created_at": "2026-06-20T13:03:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1005,
-        "fields": {
-            "topic": 101,
-            "content": "Works fine for me, no complaints after six months.",
-            "author": 105,
-            "created_at": "2026-06-20T13:44:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1006,
-        "fields": {
-            "topic": 101,
-            "content": "Make sure to read the reviews before buying anything.",
-            "author": 106,
-            "created_at": "2026-06-20T14:25:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1007,
-        "fields": {
-            "topic": 101,
-            "content": "I disagree, the cheaper alternative is good enough.",
-            "author": 101,
-            "created_at": "2026-06-20T15:06:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1008,
-        "fields": {
-            "topic": 101,
-            "content": "This depends a lot on your specific use case.",
-            "author": 102,
-            "created_at": "2026-06-20T15:47:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1009,
-        "fields": {
-            "topic": 101,
-            "content": "Try it for a week and see how it feels.",
-            "author": 103,
-            "created_at": "2026-06-20T16:28:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1010,
-        "fields": {
-            "topic": 101,
-            "content": "Thanks for sharing, this was really helpful.",
-            "author": 104,
-            "created_at": "2026-06-20T17:09:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1011,
-        "fields": {
-            "topic": 101,
-            "content": "I had a bad experience with that brand, be careful.",
-            "author": 105,
-            "created_at": "2026-06-20T17:50:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1012,
-        "fields": {
-            "topic": 101,
-            "content": "Solid choice, that is what most people recommend.",
-            "author": 106,
-            "created_at": "2026-06-20T18:31:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1013,
-        "fields": {
-            "topic": 102,
-            "content": "Great question, I had the same problem last year.",
-            "author": 101,
-            "created_at": "2026-06-21T11:00:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1014,
-        "fields": {
-            "topic": 102,
-            "content": "I would go with the second option, it lasted me a long time.",
-            "author": 102,
-            "created_at": "2026-06-21T11:41:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1015,
-        "fields": {
-            "topic": 102,
-            "content": "Check the manual first, it usually covers this case.",
-            "author": 103,
-            "created_at": "2026-06-21T12:22:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1016,
-        "fields": {
-            "topic": 102,
-            "content": "Personally I regretted saving money here, buy quality once.",
-            "author": 104,
-            "created_at": "2026-06-21T13:03:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1017,
-        "fields": {
-            "topic": 102,
-            "content": "Works fine for me, no complaints after six months.",
-            "author": 105,
-            "created_at": "2026-06-21T13:44:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1018,
-        "fields": {
-            "topic": 102,
-            "content": "Make sure to read the reviews before buying anything.",
-            "author": 106,
-            "created_at": "2026-06-21T14:25:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1019,
-        "fields": {
-            "topic": 102,
-            "content": "I disagree, the cheaper alternative is good enough.",
-            "author": 101,
-            "created_at": "2026-06-21T15:06:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1020,
-        "fields": {
-            "topic": 102,
-            "content": "This depends a lot on your specific use case.",
-            "author": 102,
-            "created_at": "2026-06-21T15:47:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1021,
-        "fields": {
-            "topic": 103,
-            "content": "Great question, I had the same problem last year.",
-            "author": 101,
-            "created_at": "2026-06-22T11:00:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1022,
-        "fields": {
-            "topic": 103,
-            "content": "I would go with the second option, it lasted me a long time.",
-            "author": 102,
-            "created_at": "2026-06-22T11:41:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1023,
-        "fields": {
-            "topic": 103,
-            "content": "Check the manual first, it usually covers this case.",
-            "author": 103,
-            "created_at": "2026-06-22T12:22:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1024,
-        "fields": {
-            "topic": 104,
-            "content": "Great question, I had the same problem last year.",
-            "author": 101,
-            "created_at": "2026-06-23T11:00:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1025,
-        "fields": {
-            "topic": 104,
-            "content": "I would go with the second option, it lasted me a long time.",
-            "author": 102,
-            "created_at": "2026-06-23T11:41:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1026,
-        "fields": {
-            "topic": 104,
-            "content": "Check the manual first, it usually covers this case.",
-            "author": 103,
-            "created_at": "2026-06-23T12:22:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1027,
-        "fields": {
-            "topic": 105,
-            "content": "Great question, I had the same problem last year.",
-            "author": 101,
-            "created_at": "2026-06-24T11:00:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1028,
-        "fields": {
-            "topic": 105,
-            "content": "I would go with the second option, it lasted me a long time.",
-            "author": 102,
-            "created_at": "2026-06-24T11:41:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1029,
-        "fields": {
-            "topic": 106,
-            "content": "Great question, I had the same problem last year.",
-            "author": 101,
-            "created_at": "2026-06-25T11:00:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1030,
-        "fields": {
-            "topic": 106,
-            "content": "I would go with the second option, it lasted me a long time.",
-            "author": 102,
-            "created_at": "2026-06-25T11:41:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1031,
-        "fields": {
-            "topic": 106,
-            "content": "Check the manual first, it usually covers this case.",
-            "author": 103,
-            "created_at": "2026-06-25T12:22:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1032,
-        "fields": {
-            "topic": 107,
-            "content": "Great question, I had the same problem last year.",
-            "author": 101,
-            "created_at": "2026-06-26T11:00:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1033,
-        "fields": {
-            "topic": 107,
-            "content": "I would go with the second option, it lasted me a long time.",
-            "author": 102,
-            "created_at": "2026-06-26T11:41:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1034,
-        "fields": {
-            "topic": 108,
-            "content": "Great question, I had the same problem last year.",
-            "author": 101,
-            "created_at": "2026-06-27T11:00:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1035,
-        "fields": {
-            "topic": 108,
-            "content": "I would go with the second option, it lasted me a long time.",
-            "author": 102,
-            "created_at": "2026-06-27T11:41:00Z"
-        }
-    },
-    {
-        "model": "forum.comment",
-        "pk": 1036,
-        "fields": {
-            "topic": 108,
-            "content": "Check the manual first, it usually covers this case.",
-            "author": 103,
-            "created_at": "2026-06-27T12:22:00Z"
-        }
+  {
+    "model": "accounts.profile",
+    "pk": 101,
+    "fields": {
+      "user": 101,
+      "avatar": "user_pics/1.png"
     }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 102,
+    "fields": {
+      "user": 102,
+      "avatar": "user_pics/2.png"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 103,
+    "fields": {
+      "user": 103,
+      "avatar": "user_pics/3.jpg"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 104,
+    "fields": {
+      "user": 104,
+      "avatar": "user_pics/4.png"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 105,
+    "fields": {
+      "user": 105,
+      "avatar": "user_pics/5.png"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 106,
+    "fields": {
+      "user": 106,
+      "avatar": "user_pics/fish.png"
+    }
+  },
+  {
+    "model": "forum.topic",
+    "pk": 101,
+    "fields": {
+      "title": "Building a house by myself",
+      "content": "Started building a house on my own using Makita tools. Any advice on how to pour the foundation correctly? Also, which brand of cement would you recommend?",
+      "author": 101,
+      "created_at": "2026-06-20T10:00:00Z"
+    }
+  },
+  {
+    "model": "forum.topic",
+    "pk": 102,
+    "fields": {
+      "title": "Choosing a laptop for development",
+      "content": "Looking for a laptop for web development. Budget is flexible. What would you pick and why?",
+      "author": 102,
+      "created_at": "2026-06-21T10:00:00Z"
+    }
+  },
+  {
+    "model": "forum.topic",
+    "pk": 103,
+    "fields": {
+      "title": "Best keyboards for long coding sessions",
+      "content": "My wrists hurt after a full day of typing. Share your favorite mechanical keyboards and switches.",
+      "author": 103,
+      "created_at": "2026-06-22T10:00:00Z"
+    }
+  },
+  {
+    "model": "forum.topic",
+    "pk": 104,
+    "fields": {
+      "title": "How to learn Django in 2026",
+      "content": "I am new to backend development. What is the fastest way to get productive with Django?",
+      "author": 104,
+      "created_at": "2026-06-23T10:00:00Z"
+    }
+  },
+  {
+    "model": "forum.topic",
+    "pk": 105,
+    "fields": {
+      "title": "Home gym setup on a budget",
+      "content": "Want to build a small home gym. Which equipment is worth buying first?",
+      "author": 105,
+      "created_at": "2026-06-24T10:00:00Z"
+    }
+  },
+  {
+    "model": "forum.topic",
+    "pk": 106,
+    "fields": {
+      "title": "Favorite coffee brewing methods",
+      "content": "Aeropress, V60 or espresso machine? Tell me what works for you in the morning.",
+      "author": 106,
+      "created_at": "2026-06-25T10:00:00Z"
+    }
+  },
+  {
+    "model": "forum.topic",
+    "pk": 107,
+    "fields": {
+      "title": "Tips for growing indoor plants",
+      "content": "My plants keep dying near the window. What am I doing wrong with watering and light?",
+      "author": 101,
+      "created_at": "2026-06-26T10:00:00Z"
+    }
+  },
+  {
+    "model": "forum.topic",
+    "pk": 108,
+    "fields": {
+      "title": "Weekend trip ideas nearby",
+      "content": "Looking for a short trip for the weekend. Nature, mountains or a quiet town would be great.",
+      "author": 102,
+      "created_at": "2026-06-27T10:00:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1001,
+    "fields": {
+      "topic": 101,
+      "content": "Great question, I had the same problem last year.",
+      "author": 101,
+      "created_at": "2026-06-20T11:00:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1002,
+    "fields": {
+      "topic": 101,
+      "content": "I would go with the second option, it lasted me a long time.",
+      "author": 102,
+      "created_at": "2026-06-20T11:41:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1003,
+    "fields": {
+      "topic": 101,
+      "content": "Check the manual first, it usually covers this case.",
+      "author": 103,
+      "created_at": "2026-06-20T12:22:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1004,
+    "fields": {
+      "topic": 101,
+      "content": "Personally I regretted saving money here, buy quality once.",
+      "author": 104,
+      "created_at": "2026-06-20T13:03:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1005,
+    "fields": {
+      "topic": 101,
+      "content": "Works fine for me, no complaints after six months.",
+      "author": 105,
+      "created_at": "2026-06-20T13:44:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1006,
+    "fields": {
+      "topic": 101,
+      "content": "Make sure to read the reviews before buying anything.",
+      "author": 106,
+      "created_at": "2026-06-20T14:25:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1007,
+    "fields": {
+      "topic": 101,
+      "content": "I disagree, the cheaper alternative is good enough.",
+      "author": 101,
+      "created_at": "2026-06-20T15:06:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1008,
+    "fields": {
+      "topic": 101,
+      "content": "This depends a lot on your specific use case.",
+      "author": 102,
+      "created_at": "2026-06-20T15:47:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1009,
+    "fields": {
+      "topic": 101,
+      "content": "Try it for a week and see how it feels.",
+      "author": 103,
+      "created_at": "2026-06-20T16:28:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1010,
+    "fields": {
+      "topic": 101,
+      "content": "Thanks for sharing, this was really helpful.",
+      "author": 104,
+      "created_at": "2026-06-20T17:09:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1011,
+    "fields": {
+      "topic": 101,
+      "content": "I had a bad experience with that brand, be careful.",
+      "author": 105,
+      "created_at": "2026-06-20T17:50:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1012,
+    "fields": {
+      "topic": 101,
+      "content": "Solid choice, that is what most people recommend.",
+      "author": 106,
+      "created_at": "2026-06-20T18:31:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1013,
+    "fields": {
+      "topic": 102,
+      "content": "Great question, I had the same problem last year.",
+      "author": 101,
+      "created_at": "2026-06-21T11:00:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1014,
+    "fields": {
+      "topic": 102,
+      "content": "I would go with the second option, it lasted me a long time.",
+      "author": 102,
+      "created_at": "2026-06-21T11:41:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1015,
+    "fields": {
+      "topic": 102,
+      "content": "Check the manual first, it usually covers this case.",
+      "author": 103,
+      "created_at": "2026-06-21T12:22:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1016,
+    "fields": {
+      "topic": 102,
+      "content": "Personally I regretted saving money here, buy quality once.",
+      "author": 104,
+      "created_at": "2026-06-21T13:03:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1017,
+    "fields": {
+      "topic": 102,
+      "content": "Works fine for me, no complaints after six months.",
+      "author": 105,
+      "created_at": "2026-06-21T13:44:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1018,
+    "fields": {
+      "topic": 102,
+      "content": "Make sure to read the reviews before buying anything.",
+      "author": 106,
+      "created_at": "2026-06-21T14:25:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1019,
+    "fields": {
+      "topic": 102,
+      "content": "I disagree, the cheaper alternative is good enough.",
+      "author": 101,
+      "created_at": "2026-06-21T15:06:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1020,
+    "fields": {
+      "topic": 102,
+      "content": "This depends a lot on your specific use case.",
+      "author": 102,
+      "created_at": "2026-06-21T15:47:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1021,
+    "fields": {
+      "topic": 103,
+      "content": "Great question, I had the same problem last year.",
+      "author": 101,
+      "created_at": "2026-06-22T11:00:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1022,
+    "fields": {
+      "topic": 103,
+      "content": "I would go with the second option, it lasted me a long time.",
+      "author": 102,
+      "created_at": "2026-06-22T11:41:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1023,
+    "fields": {
+      "topic": 103,
+      "content": "Check the manual first, it usually covers this case.",
+      "author": 103,
+      "created_at": "2026-06-22T12:22:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1024,
+    "fields": {
+      "topic": 104,
+      "content": "Great question, I had the same problem last year.",
+      "author": 101,
+      "created_at": "2026-06-23T11:00:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1025,
+    "fields": {
+      "topic": 104,
+      "content": "I would go with the second option, it lasted me a long time.",
+      "author": 102,
+      "created_at": "2026-06-23T11:41:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1026,
+    "fields": {
+      "topic": 104,
+      "content": "Check the manual first, it usually covers this case.",
+      "author": 103,
+      "created_at": "2026-06-23T12:22:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1027,
+    "fields": {
+      "topic": 105,
+      "content": "Great question, I had the same problem last year.",
+      "author": 101,
+      "created_at": "2026-06-24T11:00:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1028,
+    "fields": {
+      "topic": 105,
+      "content": "I would go with the second option, it lasted me a long time.",
+      "author": 102,
+      "created_at": "2026-06-24T11:41:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1029,
+    "fields": {
+      "topic": 106,
+      "content": "Great question, I had the same problem last year.",
+      "author": 101,
+      "created_at": "2026-06-25T11:00:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1030,
+    "fields": {
+      "topic": 106,
+      "content": "I would go with the second option, it lasted me a long time.",
+      "author": 102,
+      "created_at": "2026-06-25T11:41:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1031,
+    "fields": {
+      "topic": 106,
+      "content": "Check the manual first, it usually covers this case.",
+      "author": 103,
+      "created_at": "2026-06-25T12:22:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1032,
+    "fields": {
+      "topic": 107,
+      "content": "Great question, I had the same problem last year.",
+      "author": 101,
+      "created_at": "2026-06-26T11:00:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1033,
+    "fields": {
+      "topic": 107,
+      "content": "I would go with the second option, it lasted me a long time.",
+      "author": 102,
+      "created_at": "2026-06-26T11:41:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1034,
+    "fields": {
+      "topic": 108,
+      "content": "Great question, I had the same problem last year.",
+      "author": 101,
+      "created_at": "2026-06-27T11:00:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1035,
+    "fields": {
+      "topic": 108,
+      "content": "I would go with the second option, it lasted me a long time.",
+      "author": 102,
+      "created_at": "2026-06-27T11:41:00Z"
+    }
+  },
+  {
+    "model": "forum.comment",
+    "pk": 1036,
+    "fields": {
+      "topic": 108,
+      "content": "Check the manual first, it usually covers this case.",
+      "author": 103,
+      "created_at": "2026-06-27T12:22:00Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 107,
+    "fields": {
+      "password": "pbkdf2_sha256$1200000$9zXebKm7vHILp2WCzyBYnH$2ZcyRBIfMO9q+x1fyHf41GzsGtUic+mLsbWCa1Z2dCQ=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "moder",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-06-15T09:00:00Z",
+      "groups": [
+        [
+          "Moderator"
+        ]
+      ],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 107,
+    "fields": {
+      "user": 107,
+      "avatar": "user_pics/6.jpg"
+    }
+  }
 ]
