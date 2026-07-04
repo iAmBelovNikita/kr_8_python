@@ -3,10 +3,16 @@
 {% block title %}Delete theme{% endblock %}
 
 {% block content %}
-    <h1>Delete theme «{{ topic.title }}»?</h1>
-    <form method="post">
-        {% csrf_token %}
-        <button type="submit">Delete</button>
-        <a href="{{ topic.get_absolute_url }}">Back</a>
-    </form>
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="alert alert-warning">
+                Delete theme «{{ topic.title }}»?
+            </div>
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Delete</button>
+                <a href="{{ topic.get_absolute_url }}" class="btn btn-outline-secondary">Back</a>
+            </form>
+        </div>
+    </div>
 {% endblock %}

@@ -3,6 +3,7 @@ from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 
 from .models import Topic
+from .forms import TopicForm
 
 
 class AuthorRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
@@ -25,8 +26,8 @@ class TopicDetailView(DetailView):
 
 class TopicCreateView(LoginRequiredMixin, CreateView):
     model = Topic
+    form_class = TopicForm
     template_name = 'forum/topic_form.html'
-    fields = ['title', 'content']
 
     def form_valid(self, form):
         form.instance.author = self.request.user
@@ -35,8 +36,8 @@ class TopicCreateView(LoginRequiredMixin, CreateView):
 
 class TopicUpdateView(AuthorRequiredMixin, UpdateView):
     model = Topic
+    form_class = TopicForm
     template_name = 'forum/topic_form.html'
-    fields = ['title', 'content']
 
 
 class TopicDeleteView(AuthorRequiredMixin, DeleteView):

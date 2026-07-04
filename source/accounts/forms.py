@@ -1,11 +1,23 @@
 from django import forms
 from django.contrib.auth import get_user_model
+from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.password_validation import validate_password
 
 from .models import Profile
 
 
-class RegisterForm(forms.ModelForm):
+class BootstrapMixin:
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs.setdefault('class', 'form-control')
+
+
+class LoginForm(BootstrapMixin, AuthenticationForm):
+    pass
+
+
+class RegisterForm(BootstrapMixin, forms.ModelForm):
     password = forms.CharField(label='Password', strip=False, widget=forms.PasswordInput)
     password_confirm = forms.CharField(label='Repeat password', strip=False, widget=forms.PasswordInput)
     avatar = forms.ImageField(label='Profile pic')
