@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ topic.title }}{% endblock %}
+
+{% block content %}
+    <h1>{{ topic.title }}</h1>
+    <p>
+        {% if topic.author.profile.avatar %}
+            <img src="{{ topic.author.profile.avatar.url }}" width="60" height="60" alt="avatar">
+        {% endif %}
+        {{ topic.author.username }} — {{ topic.created_at|date:"d.m.Y H:i" }}
+    </p>
+    <div>{{ topic.content|linebreaks }}</div>
+
+    <p><a href="{% url 'index' %}"> <-- back to main</a></p>
+{% endblock %}

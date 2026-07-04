@@ -3,6 +3,32 @@
 {% block title %}Main{% endblock %}
 
 {% block content %}
-    <h1>Forum</h1>
-    <p>Themes:</p>
+    <h1>Themes:</h1>
+
+    <ul>
+        {% for topic in topics %}
+            <li>
+                <a href="{{ topic.get_absolute_url }}">
+                    {{ topic.title }}
+                    — {{ topic.created_at|date:"d.m.Y" }}
+                    — {{ topic.author.username }}
+                    — answers:
+                </a>
+            </li>
+        {% empty %}
+            <li>No themes yet</li>
+        {% endfor %}
+    </ul>
+
+    {% if is_paginated %}
+        <div>
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}">Back</a>
+            {% endif %}
+            <span>Page {{ page_obj.number }} from {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">Next</a>
+            {% endif %}
+        </div>
+    {% endif %}
 {% endblock %}
